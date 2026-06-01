@@ -16,6 +16,7 @@ import { AnimatedPressable } from '@/components/AnimatedPressable';
 import SpinWheel from '@/components/SpinWheel';
 import { Plus, X, RotateCcw, CheckCircle } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
+import AdBanner from '@/components/AdBanner';
 
 const STORAGE_KEY_PEOPLE = 'dinner_people';
 const STORAGE_KEY_HISTORY = 'dinner_history';
@@ -463,6 +464,17 @@ export default function SpinScreen() {
           </View>
         </View>
       </ScrollView>
+      <View
+        style={{
+          position: 'absolute',
+          bottom: 100,
+          left: 0,
+          right: 0,
+          alignItems: 'center',
+        }}
+      >
+        <AdBanner />
+      </View>
     </KeyboardAvoidingView>
   );
 }

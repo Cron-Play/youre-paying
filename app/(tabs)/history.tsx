@@ -11,6 +11,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDinnerColors } from '@/constants/dinnerColors';
 import { AnimatedPressable } from '@/components/AnimatedPressable';
 import { UtensilsCrossed, Trash2, Calendar, Trophy, Clock } from 'lucide-react-native';
+import AdBanner from '@/components/AdBanner';
 
 const STORAGE_KEY_HISTORY = 'dinner_history';
 
@@ -493,6 +494,17 @@ export default function HistoryScreen() {
         ListEmptyComponent={ListEmpty}
         showsVerticalScrollIndicator={false}
       />
+      <View
+        style={{
+          position: 'absolute',
+          bottom: 100,
+          left: 0,
+          right: 0,
+          alignItems: 'center',
+        }}
+      >
+        <AdBanner />
+      </View>
     </View>
   );
 }
