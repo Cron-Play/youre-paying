@@ -42,6 +42,9 @@
     "extra": {
       "router": {},
       "backendUrl": "https://cbe6rjxt2drxmqswvzgkat46p3t98qfq.app.specular.dev"
+    },
+    "notification": {
+      "icon": "./assets/notification-icon.png"
     }
   }
 }
