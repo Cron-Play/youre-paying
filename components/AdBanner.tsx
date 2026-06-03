@@ -1,11 +1,12 @@
 import React from 'react';
 import { View, Platform } from 'react-native';
-import { BannerAd, BannerAdSize } from 'react-native-google-mobile-ads';
 
 export default function AdBanner() {
-  if (Platform.OS === 'web') {
-    return null;
-  }
+  if (Platform.OS === 'web') return null;
+
+  // Runtime require — NOT a static import — so Metro never pulls the
+  // native-only codegenNativeComponent into the web bundle.
+  const { BannerAd, BannerAdSize } = require('react-native-google-mobile-ads');
 
   console.log('[AdBanner] Rendering banner ad');
 
