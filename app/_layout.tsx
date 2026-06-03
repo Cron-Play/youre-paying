@@ -6,7 +6,7 @@ import { SystemBars } from "react-native-edge-to-edge";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useColorScheme, Alert, Platform } from "react-native";
-import mobileAds from "react-native-google-mobile-ads";
+
 import { useNetworkState } from "expo-network";
 import {
   DarkTheme,
@@ -49,6 +49,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (Platform.OS !== 'web') {
       console.log('[AdMob] Initializing mobile ads SDK');
+      const { default: mobileAds } = require('react-native-google-mobile-ads');
       mobileAds()
         .initialize()
         .then(() => console.log('[AdMob] Mobile ads SDK initialized'))
