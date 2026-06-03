@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Platform } from 'react-native';
-import { BannerAd, BannerAdSize, TestIds } from 'react-native-google-mobile-ads';
+import { BannerAd, BannerAdSize } from 'react-native-google-mobile-ads';
 
 export default function AdBanner() {
   if (Platform.OS === 'web') {
@@ -18,7 +18,7 @@ export default function AdBanner() {
       }}
     >
       <BannerAd
-        unitId={TestIds.BANNER}
+        unitId="ca-app-pub-9075835145391390/1414711528"
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
         requestOptions={{ requestNonPersonalizedAdsOnly: true }}
         onAdLoaded={() => console.log('[AdBanner] Ad loaded successfully')}
