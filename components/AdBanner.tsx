@@ -1,7 +1,11 @@
 import React from 'react';
-import { View, Platform } from 'react-native';
+import { View, Platform, LayoutChangeEvent } from 'react-native';
 
-export default function AdBanner() {
+interface AdBannerProps {
+  onSizeChange?: (height: number) => void;
+}
+
+export default function AdBanner({ onSizeChange }: AdBannerProps) {
   if (Platform.OS === 'web') return null;
 
   // Runtime require — NOT a static import — so Metro never pulls the
@@ -10,8 +14,17 @@ export default function AdBanner() {
 
   console.log('[AdBanner] Rendering banner ad');
 
+  const handleLayout = (event: LayoutChangeEvent) => {
+    const height = event.nativeEvent.layout.height;
+    if (height > 0 && onSizeChange) {
+      console.log('[AdBanner] Banner layout measured, height:', height);
+      onSizeChange(height);
+    }
+  };
+
   return (
     <View
+      onLayout={handleLayout}
       style={{
         alignItems: 'center',
         borderTopWidth: 1,

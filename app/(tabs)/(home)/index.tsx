@@ -61,6 +61,9 @@ export default function SpinScreen() {
   const [newName, setNewName] = useState('');
   const [loading, setLoading] = useState(true);
   const [addError, setAddError] = useState('');
+  const [bannerHeight, setBannerHeight] = useState(0);
+  const isAndroid = Platform.OS === 'android';
+  const scrollPaddingBottom = isAndroid ? 110 + bannerHeight + 16 : 120;
   const rotation = useRef(new Animated.Value(0)).current;
   const currentRotation = useRef(0);
   const winnerScale = useRef(new Animated.Value(0)).current;
@@ -216,7 +219,7 @@ export default function SpinScreen() {
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         style={{ flex: 1 }}
-        contentContainerStyle={{ paddingBottom: 120, paddingHorizontal: 20 }}
+        contentContainerStyle={{ paddingBottom: scrollPaddingBottom, paddingHorizontal: 20 }}
         keyboardShouldPersistTaps="handled"
       >
         {/* Subtitle */}
@@ -474,17 +477,21 @@ export default function SpinScreen() {
           </View>
         </View>
       </ScrollView>
-      <View
-        style={{
-          position: 'absolute',
-          bottom: 100,
-          left: 0,
-          right: 0,
-          alignItems: 'center',
-        }}
-      >
-        <AdBanner />
-      </View>
+      {isAndroid && (
+        <View
+          style={{
+            position: 'absolute',
+            bottom: 100,
+            left: 0,
+            right: 0,
+            backgroundColor: COLORS.background,
+            alignItems: 'center',
+          }}
+          pointerEvents="box-none"
+        >
+          <AdBanner onSizeChange={setBannerHeight} />
+        </View>
+      )}
     </KeyboardAvoidingView>
   );
 }

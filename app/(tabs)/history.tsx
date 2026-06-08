@@ -4,6 +4,7 @@ import {
   Text,
   FlatList,
   Animated,
+  Platform,
   useColorScheme,
 } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
@@ -277,6 +278,9 @@ export default function HistoryScreen() {
   const router = useRouter();
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [loading, setLoading] = useState(true);
+  const [bannerHeight, setBannerHeight] = useState(0);
+  const isAndroid = Platform.OS === 'android';
+  const listPaddingBottom = isAndroid ? 110 + bannerHeight + 16 : 120;
 
   useEffect(() => {
     loadHistory();
@@ -488,23 +492,27 @@ export default function HistoryScreen() {
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={{
           paddingHorizontal: 20,
-          paddingBottom: 120,
+          paddingBottom: listPaddingBottom,
         }}
         ListHeaderComponent={ListHeader}
         ListEmptyComponent={ListEmpty}
         showsVerticalScrollIndicator={false}
       />
-      <View
-        style={{
-          position: 'absolute',
-          bottom: 100,
-          left: 0,
-          right: 0,
-          alignItems: 'center',
-        }}
-      >
-        <AdBanner />
-      </View>
+      {isAndroid && (
+        <View
+          style={{
+            position: 'absolute',
+            bottom: 100,
+            left: 0,
+            right: 0,
+            backgroundColor: COLORS.background,
+            alignItems: 'center',
+          }}
+          pointerEvents="box-none"
+        >
+          <AdBanner onSizeChange={setBannerHeight} />
+        </View>
+      )}
     </View>
   );
 }
