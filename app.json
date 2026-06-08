@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "You're Paying",
-    "slug": "you-re-paying",
+    "slug": "youre-paying",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/Spinning wheel of fortune icon.png",
@@ -35,6 +35,12 @@
       "expo-web-browser",
       "expo-secure-store",
       [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png"
+        }
+      ],
+      [
         "react-native-google-mobile-ads",
         {
           "androidAppId": "ca-app-pub-9075835145391390~2696003607",
@@ -49,10 +55,7 @@
     },
     "extra": {
       "router": {},
-      "backendUrl": "https://qytb4x9qahf4fre8cv79ru6fkd4zda63.app.specular.dev"
-    },
-    "notification": {
-      "icon": "./assets/notification-icon.png"
+      "backendUrl": "https://prod-proj-hd3wr79s4mmadhfgn6ngf-liwg5h36mq-ey.a.run.app"
     }
   }
 }
